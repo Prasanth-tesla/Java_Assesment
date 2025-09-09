@@ -127,7 +127,6 @@ class LossClaim extends Claim {
     }
 }
 
-// ---------------- DamageClaim Class ----------------
 class DamageClaim extends Claim {
     public DamageClaim(String claimId, Baggage baggage, String description) {
         super(claimId, baggage, description);
@@ -140,17 +139,15 @@ class DamageClaim extends Claim {
     }
 }
 
-// ---------------- BaggageService Class ----------------
+
 class BaggageService {
     private Map<String, Baggage> baggageMap = new HashMap<>();
 
-    // Register new baggage
     public void registerBag(Baggage bag) {
         baggageMap.put(bag.getBagTag(), bag);
         System.out.println("Bag " + bag.getBagTag() + " registered for " + bag.getOwner().getName());
     }
 
-    // Overloaded updateMovement
     public void updateMovement(String bagTag, String checkpointId, String checkpointName) {
         Baggage bag = baggageMap.get(bagTag);
         if (bag != null) {
@@ -167,7 +164,6 @@ class BaggageService {
         }
     }
 
-    // Locate bag
     public void locateBag(String bagTag) {
         Baggage bag = baggageMap.get(bagTag);
         if (bag != null) {
@@ -175,7 +171,6 @@ class BaggageService {
         }
     }
 
-    // Raise claim
     public Claim raiseClaim(String claimId, Baggage bag, String type, String desc) {
         Claim claim;
         if (type.equalsIgnoreCase("loss")) {
@@ -189,29 +184,28 @@ class BaggageService {
     }
 }
 
-// ---------------- Main Class ----------------
 public class BaggageAppMain {
     public static void main(String[] args) {
-        // Passengers
+    
         Passenger p1 = new Passenger("P001", "Seshanth", "AI101", "9876543210");
 
-        // Baggage
+        
         Baggage b1 = new Baggage("BAG101", 20.5, p1);
 
-        // Service
+       
         BaggageService service = new BaggageService();
         service.registerBag(b1);
 
-        // Movements
+        
         service.updateMovement("BAG101", "C01", "Check-in");
         service.updateMovement("BAG101", new Checkpoint("S01", "Security"));
         service.updateMovement("BAG101", "L01", "Loading");
 
-        // Locate
+        
         service.locateBag("BAG101");
         b1.printRouteHistory();
 
-        // Claims
+        
         Claim c1 = service.raiseClaim("CL001", b1, "loss", "Bag not delivered");
         c1.settle();
         p1.printClaims();
